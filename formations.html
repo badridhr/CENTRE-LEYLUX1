@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos formations - Centre Leylux</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .formation-card {
+            transition: all 0.3s ease;
+        }
+        .formation-card:hover {
+            transform: translateY(-5px);
+        }
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        .filter-btn.active {
+            background-color: #D4AF37;
+            color: #1a365d;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .logo-container {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="logo-container mr-3">
+                    <img src="https://z-cdn-media.chatglm.cn/files/a483cdf1-ddab-4443-a094-b3a8d51b9715_497945100_17884945803270534_1708032593597450732_n.jpg?auth_key=1792612343-1987d54d33c0477fbf70cf221b493601-0-ea57deb5b72babc4b7b5dabf8efad2b1" alt="Centre Leylux" class="logo-img">
+                </div>
+                <div>
+                    <span class="text-xl font-bold text-blue-900">CENTRE LEYLUX</span>
+                    <p class="text-xs text-blue-700">DE FORMATION ET LANGUES</p>
+                </div>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-blue-900 hover:text-yellow-600 transition font-medium">Accueil</a>
+                <a href="formations.html" class="text-yellow-600 font-medium">Formations</a>
+                <a href="index.html#testimonials" class="text-blue-900 hover:text-yellow-600 transition font-medium">Témoignages</a>
+                <a href="index.html#contact" class="text-blue-900 hover:text-yellow-600 transition font-medium">Contact</a>
+                <a href="admin.html" class="text-blue-900 hover:text-yellow-600 transition font-medium">
+                    <i class="fas fa-user-shield mr-1"></i> Admin
+                </a>
+            </div>
+            <button id="mobileMenuBtn" class="md:hidden text-blue-900">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 space-y-2">
+                <a href="index.html" class="block py-2 text-blue-900 hover:text-yellow-600 transition font-medium">Accueil</a>
+                <a href="formations.html" class="block py-2 text-yellow-600 font-medium">Formations</a>
+                <a href="index.html#testimonials" class="block py-2 text-blue-900 hover:text-yellow-600 transition font-medium">Témoignages</a>
+                <a href="index.html#contact" class="block py-2 text-blue-900 hover:text-yellow-600 transition font-medium">Contact</a>
+                <a href="admin.html" class="block py-2 text-blue-900 hover:text-yellow-600 transition font-medium">
+                    <i class="fas fa-user-shield mr-1"></i> Admin
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="bg-blue-900 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Nos formations</h1>
+            <p class="text-xl max-w-3xl mx-auto">Découvrez notre catalogue complet de formations linguistiques et professionnelles conçues pour votre réussite.</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="py-8 bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-2">
+                <button class="filter-btn active px-4 py-2 rounded-full border border-gray-300" data-category="all">
+                    Toutes les formations
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full border border-gray-300" data-category="languages">
+                    Langues
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full border border-gray-300" data-category="it">
+                    Informatique
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full border border-gray-300" data-category="office">
+                    Bureautique
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full border border-gray-300" data-category="professional">
+                    Développement professionnel
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formations Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div id="formationsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Formations will be loaded here -->
+            </div>
+            <div id="noResults" class="hidden text-center py-12">
+                <i class="fas fa-search text-6xl text-gray-300 mb-4"></i>
+                <h3 class="text-xl font-semibold text-gray-600 mb-2">Aucune formation trouvée</h3>
+                <p class="text-gray-500">Essayez de modifier vos filtres pour voir plus de résultats.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Vous ne trouvez pas ce que vous cherchez ?</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8">Contactez-nous pour discuter de vos besoins spécifiques et nous pourrons créer une formation sur mesure pour vous.</p>
+            <a href="index.html#contact" class="bg-yellow-500 hover:bg-yellow-600 text-blue-900 font-bold py-3 px-8 rounded-full transition transform hover:scale-105">
+                Nous contacter
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <img src="https://z-cdn-media.chatglm.cn/files/a483cdf1-ddab-4443-a094-b3a8d51b9715_497945100_17884945803270534_1708032593597450732_n.jpg?auth_key=1792612343-1987d54d33c0477fbf70cf221b493601-0-ea57deb5b72babc4b7b5dabf8efad2b1" alt="Centre Leylux" class="w-12 h-12 mr-3 object-contain">
+                        <div>
+                            <span class="text-xl font-bold">CENTRE LEYLUX</span>
+                            <p class="text-xs">DE FORMATION ET LANGUES</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">Excellence et savoir-faire pour votre avenir professionnel et linguistique.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Liens rapides</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-yellow-400 transition">Accueil</a></li>
+                        <li><a href="formations.html" class="text-gray-300 hover:text-yellow-400 transition">Formations</a></li>
+                        <li><a href="index.html#testimonials" class="text-gray-300 hover:text-yellow-400 transition">Témoignages</a></li>
+                        <li><a href="index.html#contact" class="text-gray-300 hover:text-yellow-400 transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Nos formations</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-yellow-400 transition">Langues étrangères</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-yellow-400 transition">Informatique</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-yellow-400 transition">Bureautique</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-yellow-400 transition">Développement personnel</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-yellow-400"></i>
+                            <span class="text-gray-300">123 Avenue de la Formation, 75000 Paris</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2 text-yellow-400"></i>
+                            <span class="text-gray-300">+33 1 23 45 67 89</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-yellow-400"></i>
+                            <span class="text-gray-300">contact@centre-leylux.fr</span>
+                        </li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-300 hover:text-yellow-400 transition">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-yellow-400 transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-yellow-400 transition">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-yellow-400 transition">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-800 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2023 Centre Leylux. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-storage-compat.js"></script>
+
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDummyKeyForDemo",
+            authDomain: "centre-leylux.firebaseapp.com",
+            projectId: "centre-leylux",
+            storageBucket: "centre-leylux.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef123456"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+        const storage = firebase.storage();
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Load all formations from Firestore
+        function loadFormations(category = 'all') {
+            const formationsContainer = document.getElementById('formationsContainer');
+            const noResults = document.getElementById('noResults');
+            
+            // Extended demo data for Centre Leylux
+            const formations = [
+                // Langues étrangères
+                {
+                    id: '1',
+                    title: 'Anglais Professionnel',
+                    image: 'https://picsum.photos/seed/english/400/300.jpg',
+                    duration: '12 semaines',
+                    price: '800€',
+                    description: 'Maîtrisez l\'anglais des affaires avec nos formateurs natifs certifiés.',
+                    category: 'languages',
+                    level: 'Intermédiaire'
+                },
+                {
+                    id: '2',
+                    title: 'Français Langue Étrangère (FLE)',
+                    image: 'https://picsum.photos/seed/french/400/300.jpg',
+                    duration: '10 semaines',
+                    price: '700€',
+                    description: 'Apprenez le français dans un environnement convivial et stimulant.',
+                    category: 'languages',
+                    level: 'Débutant'
+                },
+                {
+                    id: '3',
+                    title: 'Espagnol Conversationnel',
+                    image: 'https://picsum.photos/seed/spanish/400/300.jpg',
+                    duration: '8 semaines',
+                    price: '600€',
+                    description: 'Pratiquez l\'espagnol dans des situations réelles de la vie quotidienne.',
+                    category: 'languages',
+                    level: 'Intermédiaire'
+                },
+                {
+                    id: '4',
+                    title: 'Allemand Business',
+                    image: 'https://picsum.photos/seed/german/400/300.jpg',
+                    duration: '10 semaines',
+                    price: '750€',
+                    description: 'Apprenez l\'allemand des affaires pour votre carrière internationale.',
+                    category: 'languages',
+                    level: 'Avancé'
+                },
+                {
+                    id: '5',
+                    title: 'Italien Voyage et Culture',
+                    image: 'https://picsum.photos/seed/italian/400/300.jpg',
+                    duration: '6 semaines',
+                    price: '500€',
+                    description: 'Découvrez la langue et la culture italiennes pour vos voyages.',
+                    category: 'languages',
+                    level: 'Débutant'
+                },
+                {
+                    id: '6',
+                    title: 'Chinois Mandarin',
+                    image: 'https://picsum.photos/seed/chinese/400/300.jpg',
+                    duration: '16 semaines',
+                    price: '900€',
+                    description: 'Initiez-vous au mandarin avec une approche progressive et structurée.',
+                    category: 'languages',
+                    level: 'Débutant'
+                },
+                {
+                    id: '7',
+                    title: 'Arabe Professionnel',
+                    image: 'https://picsum.photos/seed/arabic/400/300.jpg',
+                    duration: '12 semaines',
+                    price: '850€',
+                    description: 'Apprenez l\'arabe pour le monde des affaires et des relations internationales.',
+                    category: 'languages',
+                    level: 'Intermédiaire'
+                },
+                {
+                    id: '8',
+                    title: 'Portugais du Brésil',
+                    image: 'https://picsum.photos/seed/portuguese/400/300.jpg',
+                    duration: '8 semaines',
+                    price: '550€',
+                    description: 'Maîtrisez le portugais brésilien pour communiquer avec 260 millions de locuteurs.',
+                    category: 'languages',
+                    level: 'Débutant'
+                },
+                // Informatique
+                {
+                    id: '9',
+                    title: 'Initiation à l\'Informatique',
+                    image: 'https://picsum.photos/seed/computer/400/300.jpg',
+                    duration: '4 semaines',
+                    price: '300€',
+                    description: 'Découvrez les bases de l\'informatique et de l\'utilisation d\'un ordinateur.',
+                    category: 'it',
+                    level: 'Débutant'
+                },
+                {
+                    id: '10',
+                    title: 'Programmation Web - HTML/CSS',
+                    image: 'https://picsum.photos/seed/webdev/400/300.jpg',
+                    duration: '8 semaines',
+                    price: '650€',
+                    description: 'Apprenez à créer des sites web avec HTML5 et CSS3.',
+                    category: 'it',
+                    level: 'Débutant'
+                },
+                {
+                    id: '11',
+                    title: 'JavaScript Fondamentaux',
+                    image: 'https://picsum.photos/seed/javascript/400/300.jpg',
+                    duration: '10 semaines',
+                    price: '750€',
+                    description: 'Maîtrisez JavaScript pour créer des sites web interactifs.',
+                    category: 'it',
+                    level: 'Intermédiaire'
+                },
+                {
+                    id: '12',
+                    title: 'Python pour Débutants',
+                    image: 'https://picsum.photos/seed/python/400/300.jpg',
+                    duration: '12 semaines',
+                    price: '800€',
+                    description: 'Apprenez les bases de la programmation avec Python.',
+                    category: 'it',
+                    level: 'Débutant'
+                },
+                // Bureautique
+                {
+                    id: '13',
+                    title: 'Pack Office Complet',
+                    image: 'https://picsum.photos/seed/office/400/300.jpg',
+                    duration: '6 semaines',
+                    price: '500€',
+                    description: 'Maîtrisez Word, Excel, PowerPoint et Outlook.',
+                    category: 'office',
+                    level: 'Intermédiaire'
+                },
+                {
+                    id: '14',
+                    title: 'Excel Avancé',
+                    image: 'https://picsum.photos/seed/excel/400/300.jpg',
+                    duration: '4 semaines',
+                    price: '400€',
+                    description: 'Devenez expert en Excel avec les tableaux croisés dynamiques et les macros.',
+                    category: 'office',
+                    level: 'Avancé'
+                },
+                {
+                    id: '15',
+                    title: 'Word Professionnel',
+                    image: 'https://picsum.photos/seed/word/400/300.jpg',
+                    duration: '3 semaines',
+                    price: '250€',
+                    description: 'Créez des documents professionnels complexes avec Word.',
+                    category: 'office',
+                    level: 'Intermédiaire'
+                },
+                {
+                    id: '16',
+                    title: 'PowerPoint Créatif',
+                    image: 'https://picsum.photos/seed/powerpoint/400/300.jpg',
+                    duration: '3 semaines',
+                    price: '250€',
+                    description: 'Créez des présentations percutantes et professionnelles.',
+                    category: 'office',
+                    level: 'Intermédiaire'
+                },
+                // Développement professionnel
+                {
+                    id: '17',
+                    title: 'Gestion de Projet',
+                    image: 'https://picsum.photos/seed/project/400/300.jpg',
+                    duration: '8 semaines',
+                    price: '700€',
+                    description: 'Apprenez à gérer des projets efficacement avec les méthodes agiles.',
+                    category: 'professional',
+                    level: 'Intermédiaire'
+                },
+                {
+                    id: '18',
+                    title: 'Communication Efficace',
+                    image: 'https://picsum.photos/seed/communication/400/300.jpg',
+                    duration: '4 semaines',
+                    price: '400€',
+                    description: 'Développez vos compétences en communication verbale et non verbale.',
+                    category: 'professional',
+                    level: 'Débutant'
+                },
+                {
+                    id: '19',
+                    title: 'Leadership et Management',
+                    image: 'https://picsum.photos/seed/leadership/400/300.jpg',
+                    duration: '10 semaines',
+                    price: '850€',
+                    description: 'Développez vos qualités de leader et de manager.',
+                    category: 'professional',
+                    level: 'Avancé'
+                },
+                {
+                    id: '20',
+                    title: 'Gestion du Temps',
+                    image: 'https://picsum.photos/seed/time/400/300.jpg',
+                    duration: '2 semaines',
+                    price: '200€',
+                    description: 'Optimisez votre temps et augmentez votre productivité.',
+                    category: 'professional',
+                    level: 'Débutant'
+                },
+                {
+                    id: '21',
+                    title: 'Prise de Parole en Public',
+                    image: 'https://picsum.photos/seed/public/400/300.jpg',
+                    duration: '4 semaines',
+                    price: '450€',
+                    description: 'Surmontez votre peur de parler en public et captivez votre audience.',
+                    category: 'professional',
+                    level: 'Intermédiaire'
+                },
+                {
+                    id: '22',
+                    title: 'Intelligence Émotionnelle',
+                    image: 'https://picsum.photos/seed/emotional/400/300.jpg',
+                    duration: '6 semaines',
+                    price: '550€',
+                    description: 'Développez votre intelligence émotionnelle pour de meilleures relations.',
+                    category: 'professional',
+                    level: 'Intermédiaire'
+                },
+                {
+                    id: '23',
+                    title: 'Négociation Commerciale',
+                    image: 'https://picsum.photos/seed/negotiation/400/300.jpg',
+                    duration: '5 semaines',
+                    price: '600€',
+                    description: 'Maîtrisez les techniques de négociation pour conclure de meilleurs deals.',
+                    category: 'professional',
+                    level: 'Avancé'
+                },
+                {
+                    id: '24',
+                    title: 'Créativité et Innovation',
+                    image: 'https://picsum.photos/seed/creativity/400/300.jpg',
+                    duration: '4 semaines',
+                    price: '400€',
+                    description: 'Stimulez votre créativité et développez votre capacité d\'innovation.',
+                    category: 'professional',
+                    level: 'Intermédiaire'
+                }
+            ];
+            
+            // Filter formations based on category
+            const filteredFormations = category === 'all' 
+                ? formations 
+                : formations.filter(formation => formation.category === category);
+            
+            formationsContainer.innerHTML = '';
+            
+            if (filteredFormations.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+            
+            filteredFormations.forEach(formation => {
+                const formationCard = document.createElement('div');
+                formationCard.className = 'formation-card bg-white rounded-lg shadow-md overflow-hidden fade-in';
+                formationCard.innerHTML = `
+                    <img src="${formation.image}" alt="${formation.title}" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold text-blue-900">${formation.title}</h3>
+                            <span class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full">${formation.level}</span>
+                        </div>
+                        <div class="flex items-center text-gray-600 mb-3">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>${formation.duration}</span>
+                            <i class="fas fa-tag ml-4 mr-2"></i>
+                            <span>${formation.price}</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">${formation.description}</p>
+                        <a href="formation.html?id=${formation.id}" class="inline-block bg-yellow-500 hover:bg-yellow-600 text-blue-900 font-medium py-2 px-4 rounded transition">
+                            Voir détails
+                        </a>
+                    </div>
+                `;
+                formationsContainer.appendChild(formationCard);
+            });
+        }
+
+        // Filter buttons functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active state
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Load filtered formations
+                const category = this.getAttribute('data-category');
+                loadFormations(category);
+            });
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFormations();
+        });
+    </script>
+</body>
+</html>

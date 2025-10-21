@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centre Leylux - Formation et Langues</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(26, 54, 93, 0.8), rgba(26, 54, 93, 0.8)), url('https://picsum.photos/seed/formation/1920/800.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .testimonial-carousel {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .stat-counter {
+            transition: all 0.3s ease;
+        }
+        .stat-counter:hover {
+            transform: translateY(-5px);
+        }
+        .logo-container {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="logo-container mr-3">
+                    <img src="https://z-cdn-media.chatglm.cn/files/a483cdf1-ddab-4443-a094-b3a8d51b9715_497945100_17884945803270534_1708032593597450732_n.jpg?auth_key=1792612343-1987d54d33c0477fbf70cf221b493601-0-ea57deb5b72babc4b7b5dabf8efad2b1" alt="Centre Leylux" class="logo-img">
+                </div>
+                <div>
+                    <span class="text-xl font-bold text-blue-900">CENTRE LEYLUX</span>
+                    <p class="text-xs text-blue-700">DE FORMATION ET LANGUES</p>
+                </div>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-blue-900 hover:text-yellow-600 transition font-medium">Accueil</a>
+                <a href="formations.html" class="text-blue-900 hover:text-yellow-600 transition font-medium">Formations</a>
+                <a href="#testimonials" class="text-blue-900 hover:text-yellow-600 transition font-medium">Témoignages</a>
+                <a href="#contact" class="text-blue-900 hover:text-yellow-600 transition font-medium">Contact</a>
+
+            </div>
+            <button id="mobileMenuBtn" class="md:hidden text-blue-900">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 space-y-2">
+                <a href="index.html" class="block py-2 text-blue-900 hover:text-yellow-600 transition font-medium">Accueil</a>
+                <a href="formations.html" class="block py-2 text-blue-900 hover:text-yellow-600 transition font-medium">Formations</a>
+                <a href="#testimonials" class="block py-2 text-blue-900 hover:text-yellow-600 transition font-medium">Témoignages</a>
+                <a href="#contact" class="block py-2 text-blue-900 hover:text-yellow-600 transition font-medium">Contact</a>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg h-screen flex items-center justify-center text-white">
+        <div class="container mx-auto px-4 text-center fade-in">
+            <div class="mb-8">
+                <img src="https://z-cdn-media.chatglm.cn/files/a483cdf1-ddab-4443-a094-b3a8d51b9715_497945100_17884945803270534_1708032593597450732_n.jpg?auth_key=1792612343-1987d54d33c0477fbf70cf221b493601-0-ea57deb5b72babc4b7b5dabf8efad2b1" alt="Centre Leylux" class="w-32 h-32 mx-auto mb-6 object-contain">
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Centre Leylux</h1>
+            <p class="text-xl md:text-2xl mb-4">DE FORMATION ET LANGUES</p>
+            <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto">Excellence et savoir-faire pour votre avenir professionnel</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="formations.html" class="bg-yellow-500 hover:bg-yellow-600 text-blue-900 font-bold py-3 px-8 rounded-full transition transform hover:scale-105">
+                    Découvrir nos formations
+                </a>
+                <a href="#why-us" class="bg-transparent border-2 border-white hover:bg-white hover:text-blue-900 text-white font-bold py-3 px-8 rounded-full transition transform hover:scale-105">
+                    En savoir plus
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Formations Section -->
+    <section id="featured-formations" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Nos formations phares</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Découvrez nos formations les plus populaires, conçues pour vous donner les compétences dont vous avez besoin pour réussir.</p>
+            </div>
+            <div id="formationsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Formations will be loaded here from Firebase -->
+            </div>
+            <div class="text-center mt-12">
+                <a href="formations.html" class="bg-yellow-500 hover:bg-yellow-600 text-blue-900 font-bold py-3 px-8 rounded-full transition transform hover:scale-105">
+                    Voir toutes nos formations
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Pourquoi nous choisir ?</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Nous nous engageons à offrir la meilleure expérience d'apprentissage possible.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-md text-center stat-counter">
+                    <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chalkboard-teacher text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-900">Formateurs experts</h3>
+                    <p class="text-gray-600">Apprenez auprès de professionnels du secteur avec des années d'expérience pratique.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md text-center stat-counter">
+                    <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-laptop-code text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-900">Apprentissage pratique</h3>
+                    <p class="text-gray-600">Mettez en pratique ce que vous apprenez grâce à nos projets concrets et études de cas.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md text-center stat-counter">
+                    <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-certificate text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-900">Certification reconnue</h3>
+                    <p class="text-gray-600">Obtenez un certificat à la fin de chaque formation pour valoriser vos nouvelles compétences.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+                <div class="bg-white p-8 rounded-lg shadow-md text-center stat-counter">
+                    <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-900">Communauté active</h3>
+                    <p class="text-gray-600">Rejoignez une communauté d'apprenants passionnés pour échanger et collaborer.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md text-center stat-counter">
+                    <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-900">Flexibilité</h3>
+                    <p class="text-gray-600">Apprenez à votre rythme avec nos formations en ligne accessibles 24/7.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md text-center stat-counter">
+                    <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headset text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-900">Support dédié</h3>
+                    <p class="text-gray-600">Bénéficiez d'un accompagnement personnalisé tout au long de votre parcours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-16 bg-blue-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="5000">0</div>
+                    <p class="text-lg">Apprenants</p>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="50">0</div>
+                    <p class="text-lg">Formations</p>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="98">0</div>
+                    <p class="text-lg">% de satisfaction</p>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="25">0</div>
+                    <p class="text-lg">Formateurs experts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Témoignages</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Découvrez ce que nos apprenants pensent de nos formations.</p>
+            </div>
+            <div class="relative max-w-4xl mx-auto">
+                <div class="overflow-hidden">
+                    <div id="testimonialCarousel" class="testimonial-carousel">
+                        <!-- Testimonials will be loaded here -->
+                    </div>
+                </div>
+                <button id="prevTestimonial" class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-white rounded-full p-2 shadow-md">
+                    <i class="fas fa-chevron-left text-blue-900"></i>
+                </button>
+                <button id="nextTestimonial" class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-white rounded-full p-2 shadow-md">
+                    <i class="fas fa-chevron-right text-blue-900"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Contactez-nous</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Une question ? Notre équipe est là pour vous aider.</p>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <form id="contactForm">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-blue-900 font-medium mb-2">Nom</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-blue-900 font-medium mb-2">Email</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500">
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <label for="subject" class="block text-blue-900 font-medium mb-2">Sujet</label>
+                            <input type="text" id="subject" name="subject" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500">
+                        </div>
+                        <div class="mt-6">
+                            <label for="message" class="block text-blue-900 font-medium mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500"></textarea>
+                        </div>
+                        <div class="mt-6 text-center">
+                            <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-blue-900 font-bold py-3 px-8 rounded-full transition transform hover:scale-105">
+                                Envoyer le message
+                            </button>
+                        </div>
+                    </form>
+                    <div id="contactMessage" class="mt-4 hidden">
+                        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+                            <strong class="font-bold">Succès!</strong>
+                            <span class="block sm:inline">Votre message a été envoyé avec succès.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <img src="https://z-cdn-media.chatglm.cn/files/a483cdf1-ddab-4443-a094-b3a8d51b9715_497945100_17884945803270534_1708032593597450732_n.jpg?auth_key=1792612343-1987d54d33c0477fbf70cf221b493601-0-ea57deb5b72babc4b7b5dabf8efad2b1" alt="Centre Leylux" class="w-12 h-12 mr-3 object-contain">
+                        <div>
+                            <span class="text-xl font-bold">CENTRE LEYLUX</span>
+                            <p class="text-xs">DE FORMATION ET LANGUES</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">Excellence et savoir-faire pour votre avenir professionnel et linguistique.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Liens rapides</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-yellow-400 transition">Accueil</a></li>
+                        <li><a href="formations.html" class="text-gray-300 hover:text-yellow-400 transition">Formations</a></li>
+                        <li><a href="#testimonials" class="text-gray-300 hover:text-yellow-400 transition">Témoignages</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-yellow-400 transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Nos formations</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-yellow-400 transition">Langues étrangères</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-yellow-400 transition">Informatique</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-yellow-400 transition">Bureautique</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-yellow-400 transition">Développement personnel</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-yellow-400"></i>
+                            <span class="text-gray-300">123 Avenue de la Formation, 75000 Paris</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2 text-yellow-400"></i>
+                            <span class="text-gray-300">+33 1 23 45 67 89</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-yellow-400"></i>
+                            <span class="text-gray-300">contact@centre-leylux.fr</span>
+                        </li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-300 hover:text-yellow-400 transition">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-yellow-400 transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-yellow-400 transition">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-yellow-400 transition">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-800 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2023 Centre Leylux. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-storage-compat.js"></script>
+
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDummyKeyForDemo",
+            authDomain: "centre-leylux.firebaseapp.com",
+            projectId: "centre-leylux",
+            storageBucket: "centre-leylux.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef123456"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+        const storage = firebase.storage();
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Load featured formations from Firestore
+        function loadFeaturedFormations() {
+            const formationsContainer = document.getElementById('formationsContainer');
+            
+            // For demo purposes, we'll use static data adapted to Centre Leylux
+            const formations = [
+                {
+                    id: '1',
+                    title: 'Anglais Professionnel',
+                    image: 'https://picsum.photos/seed/english/400/300.jpg',
+                    duration: '12 semaines',
+                    price: '800€',
+                    description: 'Maîtrisez l\'anglais professionnel avec nos formateurs natifs et certifiés.'
+                },
+                {
+                    id: '2',
+                    title: 'Français Langue Étrangère',
+                    image: 'https://picsum.photos/seed/french/400/300.jpg',
+                    duration: '10 semaines',
+                    price: '700€',
+                    description: 'Apprenez le français dans un environnement convivial et stimulant.'
+                },
+                {
+                    id: '3',
+                    title: 'Bureautique Avancé',
+                    image: 'https://picsum.photos/seed/office/400/300.jpg',
+                    duration: '6 semaines',
+                    price: '500€',
+                    description: 'Devenez expert en Pack Office et outils de productivité.'
+                },
+                {
+                    id: '4',
+                    title: 'Espagnol Conversationnel',
+                    image: 'https://picsum.photos/seed/spanish/400/300.jpg',
+                    duration: '8 semaines',
+                    price: '600€',
+                    description: 'Pratiquez l\'espagnol dans des situations réelles de la vie quotidienne.'
+                },
+                {
+                    id: '5',
+                    title: 'Développement Personnel',
+                    image: 'https://picsum.photos/seed/personal/400/300.jpg',
+                    duration: '4 semaines',
+                    price: '400€',
+                    description: 'Développez votre confiance en vous et vos compétences interpersonnelles.'
+                },
+                {
+                    id: '6',
+                    title: 'Allemand Business',
+                    image: 'https://picsum.photos/seed/german/400/300.jpg',
+                    duration: '10 semaines',
+                    price: '750€',
+                    description: 'Apprenez l\'allemand des affaires pour booster votre carrière internationale.'
+                }
+            ];
+            
+            formationsContainer.innerHTML = '';
+            
+            formations.forEach(formation => {
+                const formationCard = document.createElement('div');
+                formationCard.className = 'bg-white rounded-lg shadow-md overflow-hidden transition transform hover:scale-105 fade-in';
+                formationCard.innerHTML = `
+                    <img src="${formation.image}" alt="${formation.title}" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-blue-900">${formation.title}</h3>
+                        <div class="flex items-center text-gray-600 mb-3">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>${formation.duration}</span>
+                            <i class="fas fa-tag ml-4 mr-2"></i>
+                            <span>${formation.price}</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">${formation.description}</p>
+                        <a href="formation.html?id=${formation.id}" class="inline-block bg-yellow-500 hover:bg-yellow-600 text-blue-900 font-medium py-2 px-4 rounded transition">
+                            Voir détails
+                        </a>
+                    </div>
+                `;
+                formationsContainer.appendChild(formationCard);
+            });
+        }
+
+        // Load testimonials
+        function loadTestimonials() {
+            const testimonialCarousel = document.getElementById('testimonialCarousel');
+            
+            const testimonials = [
+                {
+                    name: 'Sophie Martin',
+                    position: 'Chef de projet',
+                    image: 'https://picsum.photos/seed/person1/100/100.jpg',
+                    text: 'Grâce au Centre Leylux, j\'ai pu améliorer mon niveau d\'anglais et obtenir une promotion. Les formateurs sont excellents et la méthode d\'enseignement est très efficace.'
+                },
+                {
+                    name: 'Thomas Dubois',
+                    position: 'Consultant international',
+                    image: 'https://picsum.photos/seed/person2/100/100.jpg',
+                    text: 'Les cours d\'espagnol au Centre Leylux m\'ont permis de gagner en confiance dans mes négociations avec les clients hispanophones. Je recommande vivement !'
+                },
+                {
+                    name: 'Leïla Benali',
+                    position: 'Assistante de direction',
+                    image: 'https://picsum.photos/seed/person3/100/100.jpg',
+                    text: 'La formation bureautique m\'a permis d\'optimiser mon travail au quotidien. Le Centre Leylux offre un enseignement de qualité adapté aux besoins professionnels.'
+                }
+            ];
+            
+            testimonialCarousel.innerHTML = '';
+            
+            testimonials.forEach(testimonial => {
+                const testimonialCard = document.createElement('div');
+                testimonialCard.className = 'min-w-full px-4';
+                testimonialCard.innerHTML = `
+                    <div class="bg-white rounded-lg shadow-md p-8 text-center">
+                        <img src="${testimonial.image}" alt="${testimonial.name}" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+                        <p class="text-gray-600 mb-4 italic">"${testimonial.text}"</p>
+                        <h4 class="text-lg font-semibold text-blue-900">${testimonial.name}</h4>
+                        <p class="text-gray-500">${testimonial.position}</p>
+                    </div>
+                `;
+                testimonialCarousel.appendChild(testimonialCard);
+            });
+            
+            // Set up carousel navigation
+            let currentIndex = 0;
+            const testimonialCards = testimonialCarousel.children;
+            
+            document.getElementById('prevTestimonial').addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + testimonialCards.length) % testimonialCards.length;
+                testimonialCarousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+            });
+            
+            document.getElementById('nextTestimonial').addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % testimonialCards.length;
+                testimonialCarousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+            });
+        }
+
+        // Counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const animate = () => {
+                    const value = +counter.getAttribute('data-target');
+                    const data = +counter.innerText;
+                    const time = value / speed;
+                    
+                    if (data < value) {
+                        counter.innerText = Math.ceil(data + time);
+                        setTimeout(animate, 1);
+                    } else {
+                        counter.innerText = value;
+                    }
+                }
+                
+                // Start animation when element is in viewport
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            animate();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                });
+                
+                observer.observe(counter);
+            });
+        }
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // For demo purposes, we'll just show the success message
+            document.getElementById('contactMessage').classList.remove('hidden');
+            document.getElementById('contactForm').reset();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('contactMessage').classList.add('hidden');
+            }, 5000);
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFeaturedFormations();
+            loadTestimonials();
+            animateCounters();
+        });
+    </script>
+</body>
+</html>

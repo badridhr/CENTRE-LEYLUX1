@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails de la formation - Centre Leylux</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            background-color: #D4AF37;
+            color: #1a365d;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .logo-container {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="logo-container mr-3">
+                    <img src="https://z-cdn-media.chatglm.cn/files/a483cdf1-ddab-4443-a094-b3a8d51b9715_497945100_17884945803270534_1708032593597450732_n.jpg?auth_key=1792612343-1987d54d33c0477fbf70cf221b493601-0-ea57deb5b72babc4b7b5dabf8efad2b1" alt="Centre Leylux" class="logo-img">
+                </div>
+                <div>
+                    <span class="text-xl font-bold text-blue-900">CENTRE LEYLUX</span>
+                    <p class="text-xs text-blue-700">DE FORMATION ET LANGUES</p>
+                </div>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-blue-900 hover:text-yellow-600 transition font-medium">Accueil</a>
+                <a href="formations.html" class="text-blue-900 hover:text-yellow-600 transition font-medium">Formations</a>
+                <a href="index.html#testimonials" class="text-blue-900 hover:text-yellow-600 transition font-medium">Témoignages</a>
+                <a href="index.html#contact" class="text-blue-900 hover:text-yellow-600 transition font-medium">Contact</a>
+                <a href="admin.html" class="text-blue-900 hover:text-yellow-600 transition font-medium">
+                    <i class="fas fa-user-shield mr-1"></i> Admin
+                </a>
+            </div>
+            <button id="mobileMenuBtn" class="md:hidden text-blue-900">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 space-y-2">
+                <a href="index.html" class="block py-2 text-blue-900 hover:text-yellow-600 transition font-medium">Accueil</a>
+                <a href="formations.html" class="block py-2 text-blue-900 hover:text-yellow-600 transition font-medium">Formations</a>
+                <a href="index.html#testimonials" class="block py-2 text-blue-900 hover:text-yellow-600 transition font-medium">Témoignages</a>
+                <a href="index.html#contact" class="block py-2 text-blue-900 hover:text-yellow-600 transition font-medium">Contact</a>
+                <a href="admin.html" class="block py-2 text-blue-900 hover:text-yellow-600 transition font-medium">
+                    <i class="fas fa-user-shield mr-1"></i> Admin
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="flex justify-center items-center h-screen">
+        <div class="text-center">
+            <i class="fas fa-spinner fa-spin text-4xl text-yellow-500 mb-4"></i>
+            <p class="text-lg text-gray-600">Chargement des détails de la formation...</p>
+        </div>
+    </div>
+
+    <!-- Formation Details (hidden initially) -->
+    <div id="formationDetails" class="hidden">
+        <!-- Hero Section -->
+        <section class="relative h-96 bg-blue-900">
+            <img id="formationHeroImage" src="" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50">
+            <div class="absolute inset-0 flex items-center justify-center text-white">
+                <div class="container mx-auto px-4 text-center">
+                    <h1 id="formationTitle" class="text-4xl md:text-5xl font-bold mb-4"></h1>
+                    <div class="flex flex-wrap justify-center gap-4 text-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span id="formationDuration"></span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-tag mr-2"></i>
+                            <span id="formationPrice"></span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-signal mr-2"></i>
+                            <span id="formationLevel"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Main Content -->
+                    <div class="lg:col-span-2">
+                        <!-- Tabs -->
+                        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                            <div class="flex flex-wrap border-b mb-6">
+                                <button class="tab-btn active px-4 py-2 font-medium" data-tab="overview">
+                                    Aperçu
+                                </button>
+                                <button class="tab-btn px-4 py-2 font-medium" data-tab="modules">
+                                    Modules
+                                </button>
+                                <button class="tab-btn px-4 py-2 font-medium" data-tab="prerequisites">
+                                    Prérequis
+                                </button>
+                                <button class="tab-btn px-4 py-2 font-medium" data-tab="certification">
+                                    Certification
+                                </button>
+                            </div>
+                            
+                            <!-- Tab Content -->
+                            <div id="overview" class="tab-content active">
+                                <h2 class="text-2xl font-semibold mb-4 text-blue-900">À propos de cette formation</h2>
+                                <p id="formationDescription" class="text-gray-600 mb-6"></p>
+                                
+                                <h3 class="text-xl font-semibold mb-3 text-blue-900">Ce que vous apprendrez</h3>
+                                <ul id="formationSkills" class="space-y-2 mb-6">
+                                    <!-- Skills will be loaded here -->
+                                </ul>
+                                
+                                <h3 class="text-xl font-semibold mb-3 text-blue-900">Méthodologie</h3>
+                                <p id="formationMethodology" class="text-gray-600"></p>
+                            </div>
+                            
+                            <div id="modules" class="tab-content">
+                                <h2 class="text-2xl font-semibold mb-4 text-blue-900">Programme de la formation</h2>
+                                <div id="formationModules" class="space-y-4">
+                                    <!-- Modules will be loaded here -->
+                                </div>
+                            </div>
+                            
+                            <div id="prerequisites" class="tab-content">
+                                <h2 class="text-2xl font-semibold mb-4 text-blue-900">Prérequis</h2>
+                                <p id="formationPrerequisites" class="text-gray-600 mb-4"></p>
+                                <ul id="formationPrerequisitesList" class="space-y-2">
+                                    <!-- Prerequisites will be loaded here -->
+                                </ul>
+                            </div>
+                            
+                            <div id="certification" class="tab-content">
+                                <h2 class="text-2xl font-semibold mb-4 text-blue-900">Certification</h2>
+                                <p id="formationCertification" class="text-gray-600 mb-4"></p>
+                                <div class="bg-gray-100 p-6 rounded-lg">
+                                    <h3 class="text-xl font-semibold mb-3 text-blue-900">Conditions d'obtention</h3>
+                                    <ul id="certificationConditions" class="space-y-2">
+                                        <!-- Certification conditions will be loaded here -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Instructor Section -->
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h2 class="text-2xl font-semibold mb-4 text-blue-900">Formateur</h2>
+                            <div class="flex items-center mb-4">
+                                <img id="instructorImage" src="" alt="" class="w-20 h-20 rounded-full mr-4 object-cover">
+                                <div>
+                                    <h3 id="instructorName" class="text-xl font-semibold text-blue-900"></h3>
+                                    <p id="instructorTitle" class="text-gray-600"></p>
+                                </div>
+                            </div>
+                            <p id="instructorBio" class="text-gray-600"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Sidebar -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
+                            <h3 class="text-xl font-semibold mb-4 text-blue-900">Résumé de la formation</h3>
+                            <div class="space-y-3 mb-6">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Durée</span>
+                                    <span id="sidebarDuration" class="font-medium text-blue-900"></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Niveau</span>
+                                    <span id="sidebarLevel" class="font-medium text-blue-900"></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Format</span>
+                                    <span id="sidebarFormat" class="font-medium text-blue-900">Présentiel & En ligne</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Certification</span>
+                                    <span id="sidebarCertification" class="font-medium text-blue-900">Oui</span>
+                                </div>
+                            </div>
+                            
+                            <div class="border-t pt-6 mb-6">
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-2xl font-bold text-yellow-600" id="sidebarPrice"></span>
+                                    <span class="text-gray-500 line-through" id="sidebarOriginalPrice"></span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-4">Profitez de notre offre spéciale avec une réduction de 20% pour une durée limitée!</p>
+                            </div>
+                            
+                            <a href="inscription.html?id=1" id="enrollButton" class="block w-full bg-yellow-500 hover:bg-yellow-600 text-blue-900 font-bold py-3 px-4 rounded-lg text-center transition">
+                                S'inscrire maintenant
+                            </a>
+                            
+                            <div class="mt-6 text-center">
+                                <p class="text-sm text-gray-600 mb-2">Partagez cette formation</p>
+                                <div class="flex justify-center space-x-3">
+                                    <a href="#" class="text-gray-600 hover:text-yellow-600 transition">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                    <a href="#" class="text-gray-600 hover:text-yellow-600 transition">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                    <a href="#" class="text-gray-600 hover:text-yellow-600 transition">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+                                    <a href="#" class="text-gray-600 hover:text-yellow-600 transition">
+                                        <i class="fas fa-envelope"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Formations -->
+        <section class="py-16 bg-gray-100">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12 text-blue-900">Formations similaires</h2>
+                <div id="relatedFormations" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Related formations will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <img src="https://z-cdn-media.chatglm.cn/files/a483cdf1-ddab-4443-a094-b3a8d51b9715_497945100_17884945803270534_1708032593597450732_n.jpg?auth_key=1792612343-1987d54d33c0477fbf70cf221b493601-0-ea57deb5b72babc4b7b5dabf8efad2b1" alt="Centre Leylux" class="w-12 h-12 mr-3 object-contain">
+                        <div>
+                            <span class="text-xl font-bold">CENTRE LEYLUX</span>
+                            <p class="text-xs">DE FORMATION ET LANGUES</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">Excellence et savoir-faire pour votre avenir professionnel et linguistique.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Liens rapides</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-yellow-400 transition">Accueil</a></li>
+                        <li><a href="formations.html" class="text-gray-300 hover:text-yellow-400 transition">Formations</a></li>
+                        <li><a href="index.html#testimonials" class="text-gray-300 hover:text-yellow-400 transition">Témoignages</a></li>
+                        <li><a href="index.html#contact" class="text-gray-300 hover:text-yellow-400 transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Nos formations</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-yellow-400 transition">Langues étrangères</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-yellow-400 transition">Informatique</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-yellow-400 transition">Bureautique</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-yellow-400 transition">Développement personnel</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-yellow-400"></i>
+                            <span class="text-gray-300">123 Avenue de la Formation, 75000 Paris</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2 text-yellow-400"></i>
+                            <span class="text-gray-300">+33 1 23 45 67 89</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-yellow-400"></i>
+                            <span class="text-gray-300">contact@centre-leylux.fr</span>
+                        </li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-300 hover:text-yellow-400 transition">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-yellow-400 transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-yellow-400 transition">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-yellow-400 transition">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-800 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2023 Centre Leylux. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-storage-compat.js"></script>
+
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDummyKeyForDemo",
+            authDomain: "centre-leylux.firebaseapp.com",
+            projectId: "centre-leylux",
+            storageBucket: "centre-leylux.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef123456"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+        const storage = firebase.storage();
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Get formation ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const formationId = urlParams.get('id');
+
+        // Load formation details
+        function loadFormationDetails(id) {
+            // Extended demo data for Centre Leylux
+            const formations = {
+                '1': {
+                    title: 'Anglais Professionnel',
+                    image: 'https://picsum.photos/seed/english/1920/600.jpg',
+                    duration: '12 semaines',
+                    price: '800€',
+                    originalPrice: '1000€',
+                    level: 'Intermédiaire',
+                    description: 'Cette formation complète en anglais professionnel vous permettra de maîtriser la langue des affaires dans un contexte international. Vous développerez vos compétences à l\'oral comme à l\'écrit, avec un accent particulier sur le vocabulaire professionnel, les techniques de présentation et la négociation en anglais.',
+                    skills: [
+                        'Maîtriser le vocabulaire professionnel et commercial',
+                        'Participer efficacement à des réunions en anglais',
+                        'Rédiger des emails et rapports professionnels',
+                        'Présenter des projets avec confiance',
+                        'Négocier des contrats et accords commerciaux',
+                        'Comprendre les nuances culturelles dans les affaires internationales'
+                    ],
+                    methodology: 'Notre approche communicative combine cours théoriques, mises en situation réelles et travaux pratiques. Vous bénéficierez de sessions avec des formateurs natifs, d\'exercices de role-play, et de simulations de situations professionnelles pour garantir une progression rapide et efficace.',
+                    modules: [
+                        {
+                            title: 'Module 1: Bases de l\'anglais des affaires',
+                            lessons: [
+                                'Vocabulaire essentiel du monde professionnel',
+                                'Structures grammaticales pour le business',
+                                'Salutations et présentations formelles',
+                                'Culture d\'entreprise anglo-saxonne'
+                            ]
+                        },
+                        {
+                            title: 'Module 2: Communication téléphonique',
+                            lessons: [
+                                'Prendre et passer des appels professionnels',
+                                'Messages vocaux et notes de service',
+                                'Techniques de persuasion au téléphone',
+                                'Gestion des appels difficiles'
+                            ]
+                        },
+                        {
+                            title: 'Module 3: Emails et correspondance',
+                            lessons: [
+                                'Structure d\'un email professionnel',
+                                'Formules de politesse appropriées',
+                                'Rédaction de rapports et synthèses',
+                                'Gestion de la correspondance commerciale'
+                            ]
+                        },
+                        {
+                            title: 'Module 4: Réunions et présentations',
+                            lessons: [
+                                'Préparation et animation de réunions',
+                                'Techniques de présentation efficaces',
+                                'Gestion des questions et réponses',
+                                'Utilisation de supports visuels'
+                            ]
+                        },
+                        {
+                            title: 'Module 5: Négociation commerciale',
+                            lessons: [
+                                'Stratégies de négociation',
+                                'Techniques de persuasion',
+                                'Gestion des objections',
+                                'Conclusion d\'accords et contrats'
+                            ]
+                        },
+                        {
+                            title: 'Module 6: Networking et relations sociales',
+                            lessons: [
+                                'Conversation professionnelle informelle',
+                                'Événements de networking',
+                                'Culture d\'entreprise internationale',
+                                'Étiquette professionnelle'
+                            ]
+                        }
+                    ],
+                    prerequisites: 'Cette formation s\'adresse aux professionnels ayant déjà des bases en anglais (niveau B1 minimum) et souhaitant développer leurs compétences dans un contexte professionnel.',
+                    prerequisitesList: [
+                        'Niveau B1 minimum en anglais recommandé',
+                        'Expérience professionnelle d\'au moins 2 ans',
+                        'Motivation pour progresser rapidement',
+                        'Disponibilité pour les exercices pratiques',
+                        'Accès à un ordinateur avec connexion internet'
+                    ],
+                    certification: 'À la fin de cette formation, vous recevrez un certificat "Anglais Professionnel" reconnu par le Centre Leylux, attestant de votre niveau de maîtrise de la langue dans un contexte professionnel.',
+                    certificationConditions: [
+                        'Assiduité minimale de 85% aux sessions',
+                        'Validation de tous les projets pratiques',
+                        'Note minimale de 75% à l\'évaluation finale',
+                        'Présentation orale finale en anglais'
+                    ],
+                    instructor: {
+                        name: 'John Smith',
+                        title: 'Formateur d\'anglais natif certifié',
+                        image: 'https://picsum.photos/seed/instructor1/200/200.jpg',
+                        bio: 'John est formateur d\'anglais natif avec plus de 15 ans d\'expérience dans l\'enseignement de l\'anglais des affaires. Il a travaillé avec de nombreuses entreprises internationales et spécialisé dans la préparation des professionnels aux défis linguistiques du monde moderne.'
+                    },
+                    category: 'languages'
+                },
+                '2': {
+                    title: 'Français Langue Étrangère (FLE)',
+                    image: 'https://picsum.photos/seed/french/1920/600.jpg',
+                    duration: '10 semaines',
+                    price: '700€',
+                    originalPrice: '900€',
+                    level: 'Débutant',
+                    description: 'Cette formation en français langue étrangère est conçue pour les non-francophones souhaitant apprendre le français dans un environnement convivial et stimulant. Vous développerez progressivement vos compétences en compréhension, expression, interaction et production écrite.',
+                    skills: [
+                        'Comprendre et utiliser des expressions familières',
+                        'Présenter yourself et poser des questions simples',
+                        'Communiquer dans des situations de la vie quotidienne',
+                        'Lire et comprendre des textes simples',
+                        'Écrire des messages et emails courts',
+                        'Découvrir la culture française'
+                    ],
+                    methodology: 'Notre méthode communicative et actionnelle vous plongera dans des situations réelles de communication. Alternant théorie et pratique, vous participerez à des jeux de rôle, des discussions guidées et des activités interactives pour un apprentissage naturel et efficace.',
+                    modules: [
+                        {
+                            title: 'Module 1: Premiers pas en français',
+                            lessons: [
+                                'Alphabet et prononciation',
+                                'Salutations et présentations',
+                                'Nombres et dates',
+                                'Vocabulaire de base'
+                            ]
+                        },
+                        {
+                            title: 'Module 2: La vie quotidienne',
+                            lessons: [
+                                'Parler de sa famille',
+                                'Décrire son logement',
+                                'Les repas et la nourriture',
+                                'Les loisirs et activités'
+                            ]
+                        },
+                        {
+                            title: 'Module 3: Se déplacer et voyager',
+                            lessons: [
+                                'Demander son chemin',
+                                'Les transports en commun',
+                                'À l\'hôtel',
+                                'Au restaurant'
+                            ]
+                        },
+                        {
+                            title: 'Module 4: Le travail et les études',
+                            lessons: [
+                                'Parler de sa profession',
+                                'Le vocabulaire du bureau',
+                                'Les études et la formation',
+                                'Les horaires et plannings'
+                            ]
+                        },
+                        {
+                            title: 'Module 5: Les achats et services',
+                            lessons: [
+                                'Faire les courses',
+                                'Les vêtements et tailles',
+                                'Au magasin',
+                                'Les services bancaires'
+                            ]
+                        }
+                    ],
+                    prerequisites: 'Aucun prérequis nécessaire. Cette formation est ouverte à tous les débutants complets souhaitant apprendre le français.',
+                    prerequisitesList: [
+                        'Aucune connaissance préalable du français requise',
+                        'Motivation et régularité dans l\'apprentissage',
+                        'Carnet pour prendre des notes',
+                        'Accès à internet pour les ressources complémentaires'
+                    ],
+                    certification: 'Vous obtiendrez un certificat de "Français Langue Étrangère - Niveau A2" validant vos compétences de communication en français dans des situations simples de la vie quotidienne.',
+                    certificationConditions: [
+                        'Assiduité minimale de 80% aux cours',
+                        'Participation active aux exercices',
+                        'Réussite aux évaluations intermédiaires',
+                        'Examen final validant le niveau A2'
+                    ],
+                    instructor: {
+                        name: 'Marie Dubois',
+                        title: 'Professeure de FLE certifiée',
+                        image: 'https://picsum.photos/seed/instructor2/200/200.jpg',
+                        bio: 'Marie est professeure de français langue étrangère avec plus de 10 ans d\'expérience. Passionnée par la pédagogie et l\'interculturalité, elle a enseigné le français à des publics variés dans différents pays.'
+                    },
+                    category: 'languages'
+                },
+                '3': {
+                    title: 'Pack Office Complet',
+                    image: 'https://picsum.photos/seed/office/1920/600.jpg',
+                    duration: '6 semaines',
+                    price: '500€',
+                    originalPrice: '650€',
+                    level: 'Intermédiaire',
+                    description: 'Maîtrisez complètement la suite Microsoft Office avec cette formation complète. Vous apprendrez à utiliser efficacement Word, Excel, PowerPoint et Outlook pour optimiser votre productivité professionnelle.',
+                    skills: [
+                        'Créer des documents professionnels avec Word',
+                        'Utiliser les fonctions avancées d\'Excel',
+                        'Concevoir des présentations percutantes avec PowerPoint',
+                        'Gérer efficacement vos emails et calendrier avec Outlook',
+                        'Intégrer les différentes applications Office',
+                        'Automatiser des tâches répétitives'
+                    ],
+                    methodology: 'Formation pratique avec des exercices concrets basés sur des situations professionnelles réelles. Vous travaillerez sur des projets complets pour maîtriser chaque application et leurs interactions.',
+                    modules: [
+                        {
+                            title: 'Module 1: Word Avancé',
+                            lessons: [
+                                'Mise en page professionnelle',
+                                'Styles et modèles',
+                                'Tableaux et graphiques',
+                                'Publipostage et documents longs'
+                            ]
+                        },
+                        {
+                            title: 'Module 2: Excel Expert',
+                            lessons: [
+                                'Fonctions avancées et formules complexes',
+                                'Tableaux croisés dynamiques',
+                                'Graphiques et dashboard',
+                                'Macros et VBA de base'
+                            ]
+                        },
+                        {
+                            title: 'Module 3: PowerPoint Créatif',
+                            lessons: [
+                                'Design et mise en page',
+                                'Animations et transitions',
+                                'Insertion de multimédia',
+                                'Présentation et narration'
+                            ]
+                        },
+                        {
+                            title: 'Module 4: Outlook Efficace',
+                            lessons: [
+                                'Gestion des emails et dossiers',
+                                'Calendrier et planification',
+                                'Contacts et tâches',
+                                'Règles et automatisation'
+                            ]
+                        },
+                        {
+                            title: 'Module 5: Intégration Office',
+                            lessons: [
+                                'Lier les applications entre elles',
+                                'Importer et exporter des données',
+                                'Collaboration et partage',
+                                'OneDrive et travail en ligne'
+                            ]
+                        }
+                    ],
+                    prerequisites: 'Connaissances de base de l\'informatique et familiarité avec l\'environnement Windows.',
+                    prerequisitesList: [
+                        'Utilisation de base d\'un ordinateur',
+                        'Familiarité avec Windows',
+                        'Suite Office installée sur votre ordinateur',
+                        'Motivation pour apprendre et pratiquer'
+                    ],
+                    certification: 'Certificat "Maîtrise Pack Office" attestant de votre compétence sur l\'ensemble de la suite Microsoft Office.',
+                    certificationConditions: [
+                        'Présence à toutes les sessions',
+                        'Validation des exercices pratiques',
+                        'Projet final intégrant les 4 applications',
+                        'Note minimale de 70% à l\'évaluation finale'
+                    ],
+                    instructor: {
+                        name: 'Pierre Martin',
+                        title: 'Formateur certifié Microsoft Office',
+                        image: 'https://picsum.photos/seed/instructor3/200/200.jpg',
+                        bio: 'Pierre est expert en productivité bureautique avec plus de 12 ans d\'expérience dans la formation aux outils Microsoft. Il aide les professionnels à optimiser leur travail grâce à une maîtrise complète de la suite Office.'
+                    },
+                    category: 'office'
+                }
+            };
+            
+            // Get formation data
+            const formation = formations[id] || formations['1']; // Default to first formation if ID not found
+            
+            // Update page content
+            document.getElementById('formationTitle').textContent = formation.title;
+            document.getElementById('formationHeroImage').src = formation.image;
+            document.getElementById('formationHeroImage').alt = formation.title;
+            document.getElementById('formationDuration').textContent = formation.duration;
+            document.getElementById('formationPrice').textContent = formation.price;
+            document.getElementById('formationLevel').textContent = formation.level;
+            document.getElementById('formationDescription').textContent = formation.description;
+            
+            // Update skills
+            const skillsList = document.getElementById('formationSkills');
+            skillsList.innerHTML = '';
+            formation.skills.forEach(skill => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start';
+                li.innerHTML = `<i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>${skill}</span>`;
+                skillsList.appendChild(li);
+            });
+            
+            // Update methodology
+            document.getElementById('formationMethodology').textContent = formation.methodology;
+            
+            // Update modules
+            const modulesContainer = document.getElementById('formationModules');
+            modulesContainer.innerHTML = '';
+            formation.modules.forEach(module => {
+                const moduleDiv = document.createElement('div');
+                moduleDiv.className = 'border-l-4 border-yellow-500 pl-4';
+                moduleDiv.innerHTML = `
+                    <h3 class="text-lg font-semibold mb-2 text-blue-900">${module.title}</h3>
+                    <ul class="space-y-1">
+                        ${module.lessons.map(lesson => `<li class="text-gray-600">• ${lesson}</li>`).join('')}
+                    </ul>
+                `;
+                modulesContainer.appendChild(moduleDiv);
+            });
+            
+            // Update prerequisites
+            document.getElementById('formationPrerequisites').textContent = formation.prerequisites;
+            const prerequisitesList = document.getElementById('formationPrerequisitesList');
+            prerequisitesList.innerHTML = '';
+            formation.prerequisitesList.forEach(prerequisite => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start';
+                li.innerHTML = `<i class="fas fa-arrow-right text-yellow-500 mt-1 mr-2"></i><span>${prerequisite}</span>`;
+                prerequisitesList.appendChild(li);
+            });
+            
+            // Update certification
+            document.getElementById('formationCertification').textContent = formation.certification;
+            const certificationConditions = document.getElementById('certificationConditions');
+            certificationConditions.innerHTML = '';
+            formation.certificationConditions.forEach(condition => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start';
+                li.innerHTML = `<i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i><span>${condition}</span>`;
+                certificationConditions.appendChild(li);
+            });
+            
+            // Update instructor
+            document.getElementById('instructorName').textContent = formation.instructor.name;
+            document.getElementById('instructorTitle').textContent = formation.instructor.title;
+            document.getElementById('instructorImage').src = formation.instructor.image;
+            document.getElementById('instructorImage').alt = formation.instructor.name;
+            document.getElementById('instructorBio').textContent = formation.instructor.bio;
+            
+            // Update sidebar
+            document.getElementById('sidebarDuration').textContent = formation.duration;
+            document.getElementById('sidebarLevel').textContent = formation.level;
+            document.getElementById('sidebarPrice').textContent = formation.price;
+            document.getElementById('sidebarOriginalPrice').textContent = formation.originalPrice;
+            
+            // Update enroll button
+            document.getElementById('enrollButton').href = `inscription.html?id=${id}`;
+            
+            // Load related formations
+            loadRelatedFormations(formation.category, id);
+            
+            // Show formation details and hide loading state
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('formationDetails').classList.remove('hidden');
+        }
+
+        // Load related formations
+        function loadRelatedFormations(category, currentId) {
+            const relatedContainer = document.getElementById('relatedFormations');
+            
+            // Demo related formations
+            const relatedFormations = [
+                {
+                    id: '4',
+                    title: 'Espagnol Conversationnel',
+                    image: 'https://picsum.photos/seed/spanish/400/300.jpg',
+                    duration: '8 semaines',
+                    price: '600€',
+                    description: 'Pratiquez l\'espagnol dans des situations réelles.'
+                },
+                {
+                    id: '5',
+                    title: 'Excel Avancé',
+                    image: 'https://picsum.photos/seed/excel/400/300.jpg',
+                    duration: '4 semaines',
+                    price: '400€',
+                    description: 'Devenez expert en Excel avec les tableaux croisés dynamiques.'
+                },
+                {
+                    id: '6',
+                    title: 'Communication Efficace',
+                    image: 'https://picsum.photos/seed/communication/400/300.jpg',
+                    duration: '4 semaines',
+                    price: '400€',
+                    description: 'Développez vos compétences en communication.'
+                }
+            ];
+            
+            relatedContainer.innerHTML = '';
+            
+            relatedFormations.forEach(formation => {
+                // Skip the current formation
+                if (formation.id === currentId) return;
+                
+                const formationCard = document.createElement('div');
+                formationCard.className = 'bg-white rounded-lg shadow-md overflow-hidden transition transform hover:scale-105';
+                formationCard.innerHTML = `
+                    <img src="${formation.image}" alt="${formation.title}" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-blue-900">${formation.title}</h3>
+                        <div class="flex items-center text-gray-600 mb-3">
+                            <i class="fas fa-clock mr
